@@ -484,4 +484,59 @@
     <string name="prefs_color_dark_grey">Gri închis</string>
     <string name="prefs_color_black">Negru</string>
     <string name="prefs_color_cyan">Cyan</string>
+    <plurals name="home_files_selected">
+        <item quantity="one">%d fișier selectat</item>
+        <item quantity="few">%d fișiere selectate</item>
+        <item quantity="other">%d de fișiere selectate</item>
+    </plurals>
+    <plurals name="home_delete_files_title">
+        <item quantity="one">Ștergi %d fișier?</item>
+        <item quantity="few">Ștergi %d fișiere?</item>
+        <item quantity="other">Ștergi %d de fișiere?</item>
+    </plurals>
+    <plurals name="home_search_results">
+        <item quantity="one">%d rezultat pe acest dispozitiv</item>
+        <item quantity="few">%d rezultate pe acest dispozitiv</item>
+        <item quantity="other">%d de rezultate pe acest dispozitiv</item>
+    </plurals>
+    <plurals name="tools_file_count">
+        <item quantity="one">%d fișier</item>
+        <item quantity="few">%d fișiere</item>
+        <item quantity="other">%d de fișiere</item>
+    </plurals>
+    <plurals name="pages_selected_count">
+        <item quantity="one">Selectate: %1$d</item>
+        <item quantity="few">Selectate: %1$d</item>
+        <item quantity="other">Selectate: %1$d</item>
+    </plurals>
+    <plurals name="sheet_size_bytes">
+        <item quantity="one">%1$d octet</item>
+        <item quantity="few">%1$d octeți</item>
+        <item quantity="other">%1$d de octeți</item>
+    </plurals>
+    <plurals name="comments_threads">
+        <item quantity="one">%1$d fir de comentarii</item>
+        <item quantity="few">%1$d fire de comentarii</item>
+        <item quantity="other">%1$d de fire de comentarii</item>
+    </plurals>
+    <plurals name="toolbar_customize_hint">
+        <item quantity="one">Trage instrumentele între bara de instrumente și Mai multe instrumente. Bara poate conține %1$d instrument.</item>
+        <item quantity="few">Trage instrumentele între bara de instrumente și Mai multe instrumente. Bara poate conține %1$d instrumente.</item>
+        <item quantity="other">Trage instrumentele între bara de instrumente și Mai multe instrumente. Bara poate conține %1$d de instrumente.</item>
+    </plurals>
+    <plurals name="msg_sig_all_valid">
+        <item quantity="one">Semnătura %1$d este validă.</item>
+        <item quantity="few">Toate cele %1$d semnături sunt valide.</item>
+        <item quantity="other">Toate cele %1$d de semnături sunt valide.</item>
+    </plurals>
+    <plurals name="msg_images_saved">
+        <item quantity="one">%1$d imagine salvată în Pictures/PdfCraft</item>
+        <item quantity="few">%1$d imagini salvate în Pictures/PdfCraft</item>
+        <item quantity="other">%1$d de imagini salvate în Pictures/PdfCraft</item>
+    </plurals>
+    <plurals name="msg_create_first_files">
+        <item quantity="one">A fost folosit doar primul fișier din cele %1$d.</item>
+        <item quantity="few">Au fost folosite doar primele %1$d fișiere.</item>
+        <item quantity="other">Au fost folosite doar primele %1$d de fișiere.</item>
+    </plurals>
 </resources>
