@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "PdfCraft on phones: the engine as a native library with Kotlin bindings (UniFFI); the Android app is in android/"
+description = "PDFrust on Android: PDF engine as a native library with Kotlin bindings (UniFFI)"
 
 [lib]
 name = "pdfcraft_android"
