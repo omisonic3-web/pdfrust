@@ -98,7 +98,7 @@
     <string name="home_device_files_title">Files on your device</string>
     <string name="home_device_files_body">Choose folders to list PDFs from, such as Documents or a folder inside Download. Files you open from anywhere stay in Recent.</string>
     <!-- On this device, before any folder is added: the longer explanation -->
-    <string name="home_device_files_body_long">Choose folders to list PDFs from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). PdfCraft sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
+    <string name="home_device_files_body_long">Choose folders to list PDFs from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). PDFrust sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
     <string name="home_no_pdfs_title">No PDFs in your folders</string>
     <string name="home_no_pdfs_body">PDFs in the folders you added will appear here.</string>
     <string name="home_add_folder">Add a folder</string>
@@ -201,12 +201,12 @@
     <string name="home_no_results_body">Check the spelling, or try a shorter name.</string>
 
     <!-- Settings -->
-    <string name="home_about_app">About PdfCraft</string>
+    <string name="home_about_app">About PDFrust</string>
     <string name="home_preferences">Preferences</string>
     <string name="home_help_support">Help &amp; Support</string>
     <string name="home_help">Help</string>
     <string name="home_report_problem">Report a problem or request a feature</string>
-    <string name="home_leaving_title">Leaving PdfCraft</string>
+    <string name="home_leaving_title">Leaving PDFrust</string>
     <string name="home_continue">Continue</string>
     <string name="home_leaving_body">This opens a web page in your browser.</string>
 
@@ -229,7 +229,7 @@
     <!-- N, P, Page Down, Page Up, Ctrl+P, Ctrl, + and − are keys on the keyboard -->
     <string name="home_keyboard_shortcuts_body">With a keyboard connected: N or Page Down for the next page, P or Page Up for the previous one, the arrow keys to scroll, Ctrl+P to print, Ctrl and + or − to zoom.</string>
     <string name="home_section_extra">Extra Features</string>
-    <string name="home_extra_body">Optional changes to how PdfCraft looks and works.</string>
+    <string name="home_extra_body">Optional changes to how PDFrust looks and works.</string>
     <string name="home_status_bar_in_documents">Show the status bar in documents</string>
     <string name="home_status_bar_in_documents_body">The status bar shows with the toolbars. When you tap to hide them, the page uses the whole screen, around the camera too.</string>
     <string name="home_search_count">Show the number of search results</string>
@@ -511,7 +511,7 @@
 
     <!-- Voice comments: the microphone was refused before -->
     <string name="voice_mic_title">Use the microphone?</string>
-    <string name="voice_mic_rationale">PdfCraft needs the microphone to record voice comments. You can allow it in the app\'s settings.</string>
+    <string name="voice_mic_rationale">PDFrust needs the microphone to record voice comments. You can allow it in the app\'s settings.</string>
     <string name="voice_open_settings">Open settings</string>
     <string name="voice_not_now">Not now</string>
 
