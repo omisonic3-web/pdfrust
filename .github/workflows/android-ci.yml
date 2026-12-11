@@ -1,0 +1,65 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/pdfcraft-android/**'
+      - 'crates/**'
+      - 'assets/**'
+      - 'vendor/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/android-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/pdfcraft-android/**'
+      - 'crates/**'
+      - 'assets/**'
+      - 'vendor/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/android-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Rust tests and Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Rust toolchain and Android targets
+        run: rustup toolchain install
+
+      - name: Install cargo-ndk and Android NDK
+        run: |
+          cargo install cargo-ndk --version 4.1.2 --locked
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" >/dev/null
+
+      - name: Test Android Rust bridge on host
+        run: cargo test --locked -p pdfcraft-android
+
+      - name: Build arm64 Android APK
+        working-directory: apps/pdfcraft-android/android
+        run: ./gradlew assembleDebug -Ppdfcraft.abis=arm64-v8a --no-daemon
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pdfrust-debug-apk
+          path: apps/pdfcraft-android/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
