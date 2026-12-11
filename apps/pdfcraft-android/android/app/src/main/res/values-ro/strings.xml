@@ -465,4 +465,23 @@
     <string name="service_action_back">Înapoi 15 secunde</string>
     <string name="service_action_forward">Înainte 15 secunde</string>
     <string name="service_action_stop">Oprește</string>
+    <string name="prefs_color_blue">Albastru</string>
+    <string name="prefs_color_green">Verde</string>
+    <string name="prefs_color_yellow">Galben</string>
+    <string name="prefs_color_orange">Portocaliu</string>
+    <string name="prefs_color_red">Roșu</string>
+    <string name="prefs_color_purple">Mov</string>
+    <string name="prefs_color_light_blue">Albastru deschis</string>
+    <string name="prefs_color_light_green">Verde deschis</string>
+    <string name="prefs_color_light_yellow">Galben deschis</string>
+    <string name="prefs_color_light_orange">Portocaliu deschis</string>
+    <string name="prefs_color_pink">Roz</string>
+    <string name="prefs_color_light_purple">Mov deschis</string>
+    <string name="prefs_color_white">Alb</string>
+    <string name="prefs_color_pale_grey">Gri foarte deschis</string>
+    <string name="prefs_color_light_grey">Gri deschis</string>
+    <string name="prefs_color_medium_grey">Gri mediu</string>
+    <string name="prefs_color_dark_grey">Gri închis</string>
+    <string name="prefs_color_black">Negru</string>
+    <string name="prefs_color_cyan">Cyan</string>
 </resources>
