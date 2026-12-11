@@ -62,7 +62,40 @@ class UiTextTest {
             .associate { it.groupValues[1] to it.groupValues[3] }
     }
 
+    @Test
+    fun romanianPluralsCoverEveryEnglishPluralAndKeepPlaceholders() {
+        val english = readPluralResources(File("src/main/res/values/strings.xml"))
+        val romanian = readPluralResources(File("src/main/res/values-ro/strings.xml"))
+        val missing = english.keys - romanian.keys
+        assertTrue(
+            "Romanian plural resources missing: ${missing.sorted().joinToString()}",
+            missing.isEmpty(),
+        )
+        val mismatched = english.keys.intersect(romanian.keys).flatMap { key ->
+            val enItems = english.getValue(key)
+            val roItems = romanian.getValue(key)
+            enItems.keys.filter { quantity ->
+                quantity !in roItems || placeholders(enItems.getValue(quantity)) != placeholders(roItems.getValue(quantity))
+            }.map { quantity -> "$key:$quantity" }
+        }
+        assertTrue(
+            "Romanian plural placeholders differ: ${mismatched.sorted().joinToString()}",
+            mismatched.isEmpty(),
+        )
+    }
+
+    private fun readPluralResources(file: File): Map<String, Map<String, String>> {
+        val plurals = Regex("""<plurals\\s+name="([^"]+)"[^>]*>([\\s\\S]*?)</plurals>""")
+        val items = Regex("""<item\\s+quantity="([^"]+)"[^>]*>([\\s\\S]*?)</item>""")
+        return plurals.findAll(file.readText()).associate { plural ->
+            val values = items.findAll(plural.groupValues[2]).associate {
+                it.groupValues[1] to it.groupValues[2]
+            }
+            plural.groupValues[1] to values
+        }
+    }
+
     private fun placeholders(value: String): List<String> =
-        Regex("""%[0-9]+[$][a-z]""").findAll(value).map { it.value }.sorted().toList()
+        Regex("""%[0-9]+[$](?:\\.[0-9]+)?[a-z]""").findAll(value).map { it.value }.sorted().toList()
 
 }
