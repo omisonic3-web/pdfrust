@@ -85,8 +85,8 @@ class UiTextTest {
     }
 
     private fun readPluralResources(file: File): Map<String, Map<String, String>> {
-        val plurals = Regex("""<plurals\\s+name="([^"]+)"[^>]*>([\\s\\S]*?)</plurals>""")
-        val items = Regex("""<item\\s+quantity="([^"]+)"[^>]*>([\\s\\S]*?)</item>""")
+        val plurals = Regex("""<plurals\s+name="([^"]+)"[^>]*>([\s\S]*?)</plurals>""")
+        val items = Regex("""<item\s+quantity="([^"]+)"[^>]*>([\s\S]*?)</item>""")
         return plurals.findAll(file.readText()).associate { plural ->
             val values = items.findAll(plural.groupValues[2]).associate {
                 it.groupValues[1] to it.groupValues[2]
@@ -96,6 +96,6 @@ class UiTextTest {
     }
 
     private fun placeholders(value: String): List<String> =
-        Regex("""%(?:[0-9]+[$])?(?:\\.[0-9]+)?[a-z]""").findAll(value).map { it.value }.sorted().toList()
+        Regex("""%(?:[0-9]+[$])?(?:\.[0-9]+)?[a-z]""").findAll(value).map { it.value }.sorted().toList()
 
 }
