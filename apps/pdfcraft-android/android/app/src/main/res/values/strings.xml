@@ -253,7 +253,7 @@
     <!-- Also the title of the licences screen -->
     <string name="home_licences">Open-source licences</string>
     <string name="home_source_code">Source code</string>
-    <string name="home_engine">PdfCraft engine</string>
+    <string name="home_engine">PdfCraft Rust engine</string>
     <!-- Keep the licence names (MIT, Apache-2.0) and the trademark notice -->
     <string name="home_legal_notice">PdfCraft for Android is built on PdfCraft\'s Rust engine. MIT OR Apache-2.0. PdfCraft is not affiliated with Adobe; Acrobat is a trademark of Adobe Inc.</string>
 
