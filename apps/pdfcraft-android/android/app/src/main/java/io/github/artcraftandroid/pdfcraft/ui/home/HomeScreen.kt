@@ -116,12 +116,21 @@ fun HomeRoot(vm: AppViewModel, onBrowse: () -> Unit) {
     }
 }
 
-/** The bottom bar: Home, Files, Tools, Search; the chosen one in the accent colour. */
+/** Floating glass-style navigation: Home, Files, Tools and Search. */
 @Composable
 private fun BottomNav(selected: HomeTab, onSelect: (HomeTab) -> Unit) {
     val c = pdfColors
-    Column(Modifier.fillMaxWidth().background(c.home).drawBehind { drawLine(c.divider, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }) {
-        Row(Modifier.fillMaxWidth().height(61.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.fillMaxWidth().background(c.home)) {
+        Row(
+            Modifier.fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 7.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(c.surfaceRaised.copy(alpha = if (c.dark) 0.88f else 0.82f))
+                .border(1.dp, c.divider.copy(alpha = 0.55f), RoundedCornerShape(24.dp))
+                .height(62.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             for (t in HomeTab.entries) {
                 val icon = when (t) {
                     HomeTab.Home -> LucideIcons.House
@@ -132,7 +141,7 @@ private fun BottomNav(selected: HomeTab, onSelect: (HomeTab) -> Unit) {
                 val tint = if (t == selected) c.toolAccent else c.icon
                 val label = stringResource(t.label)
                 Column(
-                    Modifier.weight(1f).height(61.dp).clickable(role = Role.Tab) { onSelect(t) }.semantics { contentDescription = label },
+                    Modifier.weight(1f).height(62.dp).clickable(role = Role.Tab) { onSelect(t) }.semantics { contentDescription = label },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
