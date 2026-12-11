@@ -96,6 +96,6 @@ class UiTextTest {
     }
 
     private fun placeholders(value: String): List<String> =
-        Regex("""%[0-9]+[$](?:\\.[0-9]+)?[a-z]""").findAll(value).map { it.value }.sorted().toList()
+        Regex("""%(?:[0-9]+[$])?(?:\\.[0-9]+)?[a-z]""").findAll(value).map { it.value }.sorted().toList()
 
 }
