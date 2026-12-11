@@ -10,8 +10,8 @@
   few, many). A string left out shows in English.
 -->
 <resources>
-    <string name="app_name" translatable="false">PdfCraft</string>
-    <string name="open_with">Open in PdfCraft</string>
+    <string name="app_name" translatable="false">PDFrust</string>
+    <string name="open_with">Open in PDFrust</string>
 
     <!-- Shared: buttons and words used on many screens -->
     <string name="common_ok">OK</string>
