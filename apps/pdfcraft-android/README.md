@@ -14,7 +14,7 @@ make new files (compress, combine, set password, create from images, text or off
 crop, export to Word, RTF, Excel, PowerPoint or images, scan, recognize text). The quick toolbar
 can be customised. Changes are saved as you go, back into the file you opened.
 
-The screens follow the reference phone app's layout and behaviour. The icons are Lucide (ISC,
+The Android interface is a native Jetpack Compose frontend maintained in this fork. The icons are Lucide (ISC,
 `assets/icons`, turned into Compose path data at build time); the font is Inter; the name and the
 words are PdfCraft's own.
 
@@ -94,12 +94,12 @@ only what changed. Gradle finds `cargo` in `~/.cargo/bin` (or `$CARGO`).
 - AndroidX, Jetpack Compose, ExifInterface and kotlinx.coroutines (Apache-2.0).
 - Lucide icons (ISC), Inter (OFL-1.1) and the ocrs text-recognition models (CC-BY-SA-4.0), all
   listed in `ATTRIBUTION.toml`; the app's About ▸ Open-source licences shows them.
-- The launcher icon is PdfCraft's own (`assets/app-icon/hicolor/512x512`), copied in at build time.
+- The PDFrust launcher icon is an original vector asset in the Android resources.
 
 No Adobe code, icon, image, font or string is in the app.
 
-## Not done yet
+## Known limitations
 
-- Cropping a picture in Edit PDF (the engine can't yet).
-- Word 97 (.doc) export, and a document language for exports.
-- Recognize text reads only the Latin alphabet without accents (the one model there is).
+- Cropping a picture in Edit PDF is not yet supported by the upstream engine.
+- Word 97 (.doc) export and a document language for exports are not yet available.
+- The bundled OCR model recognizes the basic Latin alphabet, not Romanian diacritics. Romanian OCR requires a suitable multilingual model and validation.
