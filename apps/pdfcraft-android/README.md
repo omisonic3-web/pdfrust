@@ -1,6 +1,6 @@
-# PdfCraft for Android
+# PDFrust for Android
 
-PdfCraft on phones: the engine (`crates/engine` and everything below it) as a native library, with
+PDFrust on phones: the engine (`crates/engine` and everything below it) as a native library, with
 a touch UI written in Jetpack Compose. It is one more frontend next to the desktop app, the CLI/MCP
 server and the web build, and like the CLI it drives the engine through the automation tools
 (`page_rotate`, `comment_add`, `form_fill`…) and render requests. Nothing of the egui UI is used.
@@ -24,7 +24,7 @@ words are PdfCraft's own.
 |---|---|
 | `src/lib.rs` | The `pdfcraft-android` crate: [`MobileSession`](src/lib.rs) wraps `pdfcraft_automation::Automation` for UniFFI (Kotlin now, Swift later) |
 | `src/tests.rs` | Host tests of that API (`cargo test -p pdfcraft-android`) |
-| `uniffi.toml` | Bindings config: the Kotlin package `io.github.artcraftandroid.pdfcraft.core` |
+| `uniffi.toml` | Bindings config: the Kotlin package `io.github.artcraftandroid.pdfcraft.core` (internal UniFFI namespace retained for compatibility) |
 | `bindgen/` | `uniffi-bindgen`, pinned to the crate's UniFFI release; the Android build runs it |
 | `android/` | The Android Studio project (Gradle, Kotlin, Compose) |
 
