@@ -1,7 +1,6 @@
 package io.github.artcraftandroid.pdfcraft.ui
 
 import java.io.File
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -57,7 +56,7 @@ class UiTextTest {
 
     private fun readStringResources(file: File): Map<String, String> {
         require(file.isFile) { "Resource file not found: ${file.path}" }
-        val pattern = Regex("""<string\\s+name="([^"]+)"([^>]*)>([\\s\\S]*?)</string>""")
+        val pattern = Regex("""<string\s+name="([^"]+)"([^>]*)>([\s\S]*?)</string>""")
         return pattern.findAll(file.readText())
             .filterNot { it.groupValues[2].contains("""translatable="false"""") }
             .associate { it.groupValues[1] to it.groupValues[3] }
