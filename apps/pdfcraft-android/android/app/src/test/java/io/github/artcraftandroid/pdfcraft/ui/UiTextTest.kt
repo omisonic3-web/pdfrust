@@ -1,6 +1,7 @@
 package io.github.artcraftandroid.pdfcraft.ui
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -36,4 +37,33 @@ class UiTextTest {
         }
         assertTrue("Text written in the code instead of res/values/strings.xml:\n" + found.joinToString("\n"), found.isEmpty())
     }
+    @Test
+    fun romanianStringsCoverEveryTranslatableEnglishString() {
+        val english = readStringResources(File("src/main/res/values/strings.xml"))
+        val romanian = readStringResources(File("src/main/res/values-ro/strings.xml"))
+        val missing = english.keys - romanian.keys
+        assertTrue(
+            "Romanian strings missing: ${missing.sorted().joinToString()}",
+            missing.isEmpty(),
+        )
+        val mismatched = english.keys.intersect(romanian.keys).filter { key ->
+            placeholders(english.getValue(key)) != placeholders(romanian.getValue(key))
+        }
+        assertTrue(
+            "Romanian placeholders differ: ${mismatched.sorted().joinToString()}",
+            mismatched.isEmpty(),
+        )
+    }
+
+    private fun readStringResources(file: File): Map<String, String> {
+        require(file.isFile) { "Resource file not found: ${file.path}" }
+        val pattern = Regex("""<string\\s+name="([^"]+)"([^>]*)>([\\s\\S]*?)</string>""")
+        return pattern.findAll(file.readText())
+            .filterNot { it.groupValues[2].contains("""translatable="false"""") }
+            .associate { it.groupValues[1] to it.groupValues[3] }
+    }
+
+    private fun placeholders(value: String): List<String> =
+        Regex("""%[0-9]+[$][a-z]""").findAll(value).map { it.value }.sorted().toList()
+
 }
